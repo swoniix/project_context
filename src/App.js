@@ -1,24 +1,28 @@
-import logo from './logo.svg';
 import './App.css';
+import { useContext } from 'react';
+import { CounterProvider, CounterContext } from './GlobalContext';
+import { Counter, Counter2, Theme } from './components/Counter/Counter';
+
+// Context — это способ передавать данные сразу всем компонентам, без props
+
+function AppContent() {
+  const { theme } = useContext(CounterContext);
+
+  return (
+    <div className={`App ${theme}`}>
+      <h1>Текущая тема: {theme === 'light' ? 'светлая' : 'темная'}</h1>
+      <Theme />
+      <Counter />
+      <Counter2 />
+    </div>
+  );
+}
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <CounterProvider>
+      <AppContent />
+    </CounterProvider>
   );
 }
 
